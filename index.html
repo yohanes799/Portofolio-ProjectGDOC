@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Portfolio | Frontend Developer</title>
+    <meta
+      name="description"
+      content="Personal Web Portfolio of a Frontend Developer"
+    />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="logo"><span>Portfolio</span>.</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="menu-toggle" id="mobile-menu">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+      <div class="hero-content">
+        <h2 class="greeting">Hello, I'm Yohanes</h2>
+        <h1 class="name">A Creative <span>Frontend Developer</span></h1>
+        <p class="bio">
+          I build functional, responsive, and beautifully designed web
+          applications. Currently focused on creating intuitive digital
+          experiences.
+        </p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn-primary">View My Work</a>
+          <a href="#contact" class="btn-secondary">Contact Me</a>
+        </div>
+        <div class="social-links">
+          <a href="#"><i class="fa-brands fa-github"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="profile-placeholder">
+          <i class="fa-solid fa-code"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>About <span>Me</span></h2>
+          <p>My tech stack and expertise</p>
+        </div>
+        <div class="about-content">
+          <div class="about-text">
+            <h3>Transforming ideas into interactive reality.</h3>
+            <p>
+              I am a passionate web developer studying in the Web Development
+              2.0 class. I specialize in building responsive and dynamic user
+              interfaces using modern web technologies. My goal is to craft
+              digital experiences that are not only functional but also
+              aesthetically pleasing.
+            </p>
+          </div>
+          <div class="skills-grid">
+            <div class="skill-card">
+              <i class="fa-brands fa-html5"></i><span>HTML5</span>
+            </div>
+            <div class="skill-card">
+              <i class="fa-brands fa-css3-alt"></i><span>CSS3</span>
+            </div>
+            <div class="skill-card">
+              <i class="fa-brands fa-js"></i><span>JavaScript</span>
+            </div>
+            <div class="skill-card">
+              <i class="fa-brands fa-react"></i><span>React JS</span>
+            </div>
+            <div class="skill-card">
+              <i class="fa-brands fa-git-alt"></i><span>Git</span>
+            </div>
+            <div class="skill-card">
+              <i class="fa-solid fa-mobile-screen"></i><span>Responsive</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section (Main Feature API) -->
+    <section id="projects" class="projects-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>My <span>Projects</span></h2>
+          <p>Automatically fetched from GitHub API</p>
+        </div>
+
+        <div class="project-controls">
+          <input
+            type="text"
+            id="projectSearch"
+            placeholder="Search projects by name..."
+          />
+        </div>
+
+        <!-- Loader -->
+        <div id="loader" class="loader">
+          <div class="spinner"></div>
+          <p>Loading projects from GitHub...</p>
+        </div>
+
+        <!-- Error Msg -->
+        <div id="errorMsg" class="error-msg hidden">
+          <p>Failed to load projects. Please try again later.</p>
+        </div>
+
+        <!-- Grid -->
+        <div id="projectsGrid" class="projects-grid hidden">
+          <!-- Projects injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Get In <span>Touch</span></h2>
+          <p>Let's build something awesome together.</p>
+        </div>
+        <div class="contact-content">
+          <div class="contact-info">
+            <div class="info-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span>hello@example.com</span>
+            </div>
+            <div class="info-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Jakarta, Indonesia</span>
+            </div>
+          </div>
+          <form
+            class="contact-form"
+            onsubmit="
+              event.preventDefault();
+              alert('Message sent successfully!');
+            "
+          >
+            <input type="text" placeholder="Your Name" required />
+            <input type="email" placeholder="Your Email" required />
+            <textarea placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit" class="btn-primary">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>
+        &copy; 2026 Personal Web Portfolio. Built for Web Development 2.0 Class.
+      </p>
+    </footer>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+  </body>
+</html>
